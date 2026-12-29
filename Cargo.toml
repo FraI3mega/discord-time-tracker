@@ -5,3 +5,6 @@ edition = "2024"
 description = "Disord bot tracking time spent in voice chats"
 
 [dependencies]
+poise = "0.7.1"
+serenity = "0.12"
+tokio = { version = "1.21.2", features = ["macros", "rt-multi-thread"] }
