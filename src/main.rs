@@ -19,11 +19,11 @@ impl EventHandler for Handler {
         old_state: Option<VoiceState>,
         new_state: VoiceState,
     ) {
-        dbg!(&new_state);
+        // dbg!(&new_state);
         if new_state.channel_id.is_none() {
             println!("User left")
-        } else if let Some(new) = new_state.channel_id {
-            println!("User {} joined", &new_state.member.unwrap().nick.unwrap())
+        } else if new_state.channel_id.is_some() {
+            println!("User {} joined", new_state.member.unwrap().user.name);
         }
     }
 }
